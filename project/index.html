@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: sans-serif;
+        }
+
+        body {
+            background-image: linear-gradient(to right, #5c91e5, #983fc6, #e14884)
+        }
+
+        section {
+            display: grid;
+            height: 100vh;
+            place-items: center;
+        }
+
+        .flex {
+            text-align: center;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin: 20px;
+            border-radius: 30px;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.5), 0 0 20px rgba(0, 255, 0, 0.5), 0 0 30px rgba(0, 0, 255, 0.5);
+            border: none;
+
+        }
+
+        #myButton{
+            background-color: #5c91e5;
+            color: #fff;
+            font-weight: 600;
+        }
+        #myButton2{
+            background-color: #983fc6;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        #myButton3{
+            background-color: #e14884;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        h1 {
+            font-size: 35px;
+            color: white;
+            margin-bottom: 50px;
+        }
+
+        h2 {
+            font-size: 25px;
+            color: white;
+        }
+
+        .copyCode {
+            margin-top: 20px;
+            min-height: 100px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            padding: 0px 15px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.5), 0 0 20px rgba(0, 255, 0, 0.5), 0 0 30px rgba(0, 0, 255, 0.5);
+            color: #fff;
+            border-left: 4px solid #fff;
+            font-size: larger;
+
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <section>
+        <div class="flex">
+            <h1>Choose Your Favorite Linear Gradient Color</h1>
+            <button id="myButton">#051937</button>
+            <button id="myButton2">#008793</button>
+            <button id="myButton3">#008793</button>
+
+
+            <h2>Click To Copy Code</h2>
+            <div class="copyCode">
+                background-image: linear-gradient(to right, #5c91e5, #983fc6, #e14884)
+            </div>
+        </div>
+    </section>
+
+
+    <script>
+        let btn1 = document.getElementById("myButton");
+        let btn2 = document.getElementById("myButton2");
+        let btn3 = document.getElementById("myButton3");
+
+        let copyDiv = document.querySelector(".copyCode");
+        let rgb1 = "#5c91e5";
+        let rgb2 = "#983fc6";
+        let rgb3 = "#e14884";
+
+        const haxValues = () => {
+            let myHexValues = "0123456789abcdef";
+            let colors = "#";
+            for (let i = 0; i < 6; i++) {
+                colors = colors + myHexValues[Math.floor(Math.random() * 16)];
+            }
+
+            return colors;
+        };
+
+        const handleButton1 = () => {
+            let rgb1 = haxValues();
+            console.log(rgb1);
+            document.body.style.backgroundImage = `linear-gradient(to right, ${rgb1}, ${rgb2})`;
+            copyDiv.innerHTML = `background-image: linear-gradient(to right,${rgb1}, ${rgb2})`;
+            btn1.innerText = rgb1;
+        };
+
+        const handleButton2 = () => {
+            let rgb2 = haxValues();
+            console.log(rgb2);
+            document.body.style.backgroundImage = `linear-gradient(to right, ${rgb1}, ${rgb2}, ${rgb3})`;
+            copyDiv.innerHTML = `background-image: linear-gradient(to right,${rgb1}, ${rgb2}, ${rgb3})`;
+            btn2.innerText = rgb2;
+        };
+
+        const handleButton3 = () => {
+            let rgb3 = haxValues();
+            console.log(rgb3);
+            document.body.style.backgroundImage = `linear-gradient(to right, ${rgb1}, ${rgb2}, ${rgb3})`;
+            copyDiv.innerHTML = `background-image: linear-gradient(to right,${rgb1}, ${rgb2}, ${rgb3})`;
+            btn3.innerText = rgb3;
+        };
+
+        btn1.addEventListener("click", handleButton1);
+        btn2.addEventListener("click", handleButton2);
+        btn3.addEventListener("click", handleButton3);
+
+        copyDiv.addEventListener('click', () => {
+            navigator.clipboard.writeText(copyDiv.innerText);
+            alert("Code Copied Success..")
+        })
+
+    </script>
+</body>
+
+</html>
